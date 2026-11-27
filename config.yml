@@ -44,6 +44,15 @@ infrastructure:
       swap: "swap"        # 16GB
     
     # Source drives for photo consolidation (mounted read-only with ntfs-3g)
+    #
+    # Per-drive scan options, read by scripts/media/find_photos.py:
+    #   skip_date: true  -> skip the EXIF date-based scan for this drive
+    #   skip_raw:  true  -> skip the RAW-format scan for this drive
+    # Both default to false. Set skip_raw: true once a drive is confirmed to
+    # hold no RAW files, so repeat scans stop re-walking it (~1.5h per drive).
+    #
+    # NOTE: paths/devices below are a template. Mount points are assigned by
+    # the kernel at plug-in time and must be confirmed with lsblk before a run.
     source_drives:
 #      - path: "/media/multimedia"
 #        label: "Multimedia"
@@ -51,6 +60,8 @@ infrastructure:
 #        uuid: "78BEC248BEC1FE9E"
 #        size: "293GB"
 #        filesystem: "ntfs"
+#        skip_date: false
+#        skip_raw: false
 #        include_folders:  # top-level folders only; omit to copy everything
 #          - "Photos"
 #          - "$RECYCLE.BIN"
@@ -61,6 +72,8 @@ infrastructure:
         uuid: "D0EEF68DEEF66ADC"
         size: "440GB"
         filesystem: "ntfs"
+        skip_date: false   # set true to skip the EXIF date scan for this drive
+        skip_raw: false    # set true to skip the RAW scan for this drive
         include_folders:
           - "Photos"
 

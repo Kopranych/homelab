@@ -9,6 +9,15 @@ Set up a mini PC at home that you can access from anywhere on the internet to:
 - Deploy personal services and applications
 - Host web services with secure remote access
 
+## 📍 Current Status
+
+**Phase 5 (photo consolidation) is complete and verified** — 61,493 files / 194.1 GB
+in `/data/photo-consolidation/final/`, hash-verified 3,000/3,000 on samples.
+Phase 6 (reformatting the old drives) has not started.
+
+**👉 [PROJECT-STATUS.md](docs/PROJECT-STATUS.md)** — what has actually been run,
+with evidence, and what is still open.
+
 ## 📋 Complete Setup Process
 
 ### Phase 1-4: Basic System Setup
@@ -18,7 +27,7 @@ Follow the foundational setup guides:
 - [Basic Config + Tailscale](docs/03-basic-config-tailscale.md) - System security and remote access
 - [Nextcloud Setup](docs/04-nextcloud-setup.md) - Photo verification web interface
 
-### **Phase 5: Photo Consolidation** 📸
+### **Phase 5: Photo Consolidation** 📸 ✅ COMPLETE
 **The main focus**: Safely consolidate photos from old Windows drives using the **copy-first** approach.
 
 This is the **core feature** of this homelab setup - a comprehensive, safe solution for consolidating family photos from multiple old Windows drives.
@@ -47,6 +56,13 @@ ansible-playbook -i infra/ansible/inventory/homelab infra/ansible/photo-consolid
 #### **📖 Complete Guide**
 **👉 [05-photo-consolidation.md](docs/05-photo-consolidation.md)**
 
+#### **🧰 Supporting Tools**
+- **[06-photo-tag-organizer.md](docs/06-photo-tag-organizer.md)** — tag photos in
+  Nextcloud, then move every tagged file into a dedicated folder with one command
+- **[08-photo-discovery-scanner.md](docs/08-photo-discovery-scanner.md)** — read-only
+  scan of the source drives for a given month/date or for all RAW files, to settle
+  "are these photos anywhere on the old drives?" without copying anything
+
 The comprehensive guide covers:
 - **Prerequisites and space planning** 
 - **Step-by-step workflow** with detailed explanations
@@ -55,8 +71,12 @@ The comprehensive guide covers:
 - **Expected results** and success indicators
 - **Integration** with the rest of your homelab journey
 
-### Phase 6: Storage Setup
+### Phase 6: Storage Setup ⬜ NOT STARTED
 After photo consolidation, the formatted old drives are ready for additional storage configuration and service relocation.
+
+> The old drives are currently **unplugged but not reformatted**, so their data is
+> still intact. There is **no backup of `final/` yet** — set one up before
+> reformatting anything. See [PROJECT-STATUS.md](docs/PROJECT-STATUS.md).
 
 ## 🛡️ Safety-First Approach
 
@@ -88,8 +108,13 @@ homelab/
 │   ├── 01-hardware-setup.md           # Hardware requirements
 │   ├── 02-os-installation.md          # OS installation guide
 │   ├── 03-basic-config-tailscale.md   # Basic system setup
-│   ├── 06-photo-consolidation.md      # Photo consolidation workflow
-│   └── 07-storage-setup.md            # Additional storage setup
+│   ├── 04-nextcloud-setup.md          # Nextcloud deployment
+│   ├── 05-photo-consolidation.md      # Photo consolidation workflow
+│   ├── 06-monitoring-setup.md         # Grafana/InfluxDB monitoring
+│   ├── 06-photo-tag-organizer.md      # Tag-driven photo sorting
+│   ├── 07-storage-setup.md            # Additional storage setup
+│   ├── 08-photo-discovery-scanner.md  # Read-only drive scanner
+│   └── PROJECT-STATUS.md              # What has been run, and what is open
 ├── scripts/
 │   ├── common/
 │   │   └── config.sh                  # Configuration library
@@ -151,9 +176,10 @@ python3 consolidate.py workflow
 
 ## 🔗 Next Steps
 
-1. **Complete photo consolidation** using the safe workflow
-2. **Set up photo management** (Immich, PhotoPrism) on consolidated collection
-3. **Configure additional storage** using formatted old drives
+1. ~~**Complete photo consolidation** using the safe workflow~~ ✅ done 2026-03-02
+2. **Back up `final/`** — 194 GB with no backup yet; do this before Phase 6
+3. **Set up photo management** (Immich, PhotoPrism) on consolidated collection
+4. **Configure additional storage** using formatted old drives
 4. **Deploy development environment** for Java/Python projects
 5. **Add personal services** and applications
 
@@ -165,7 +191,13 @@ python3 consolidate.py workflow
 - **[03-basic-config-tailscale.md](docs/03-basic-config-tailscale.md)** - System security and remote access
 - **[04-nextcloud-setup.md](docs/04-nextcloud-setup.md)** - Photo verification web interface
 - **[05-photo-consolidation.md](docs/05-photo-consolidation.md)** - 📸 Safe photo consolidation workflow
-- **[06-storage-setup.md](docs/06-storage-setup.md)** - Additional storage configuration
+- **[06-monitoring-setup.md](docs/06-monitoring-setup.md)** - Grafana + InfluxDB + Telegraf monitoring
+- **[06-photo-tag-organizer.md](docs/06-photo-tag-organizer.md)** - 🏷️ Tag-driven photo sorting via Nextcloud
+- **[07-storage-setup.md](docs/07-storage-setup.md)** - Additional storage configuration
+- **[08-photo-discovery-scanner.md](docs/08-photo-discovery-scanner.md)** - 🔍 Read-only source drive scanner
+
+### **Project History**
+- **[PROJECT-STATUS.md](docs/PROJECT-STATUS.md)** - 📍 What has been run, with evidence, and what is still open
 
 ### **Configuration & Management**
 - **[Configuration Management](CONFIG.md)** - ⚙️ Understanding the centralized config system

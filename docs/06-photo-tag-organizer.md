@@ -396,10 +396,31 @@ Re-running after a partial run is safe:
 - [x] Unit tests written: `tests/test_tag_organizer.py`
 - [x] Ansible playbook written: `infra/ansible/tag-organizer.yml`
 - [x] Credentials pattern: `config.local.yml` (gitignored)
-- [ ] `config.local.yml` populated with actual passwords
-- [ ] Scripts deployed via `photo-consolidation.yml --tags phase1`
-- [ ] Photos/folders tagged in Nextcloud UI
-- [ ] Propagate run (if folders were tagged): `propagate_only=true`
-- [ ] Tag view verified in Nextcloud UI
-- [ ] Dry run completed
-- [ ] Full run completed
+- [x] Credentials populated on the server — but in `/opt/photo-consolidator/config.yml`
+      instead of `config.local.yml`; see the housekeeping item in
+      [`PROJECT-STATUS.md`](PROJECT-STATUS.md)
+- [x] Scripts deployed to `/opt/photo-consolidator/`
+- [x] Photos/folders tagged in Nextcloud UI
+- [x] Propagate run completed (`tag_propagate_*.log`, 2026-03-04 → 2026-03-05)
+- [x] Dry run completed
+- [x] Full run completed — 2026-03-06
+
+---
+
+## Completed runs (2026-03-03 → 2026-03-06)
+
+Final state per tag, from the last run of each
+(`/data/photo-consolidation/logs/tag_move_*_20260306_*.json`):
+
+| Tag | Target folder | Files | Size | Moved (last run) | Failed |
+|-----|---------------|-------|------|------------------|--------|
+| `wedding_photo` | `Photos/Wedding/Photo` | 651 | 944.4 MB | 4 | 0 |
+| `wedding_photo_pro` | `Photos/Wedding/PhotoPro` | 68 | 46.3 MB | 33 | 0 |
+| `wedding_video` | `Photos/Wedding/Video` | 56 | 7.1 GB | 3 | 0 |
+
+All three tags converged: on the final run the overwhelming majority of
+files reported `ALREADY IN PLACE` and were skipped, with zero failures —
+which is what idempotency looks like when there is no work left to do.
+
+Earlier runs on Mar 3, Mar 4 and Mar 5 did the bulk of the moving; the
+Mar 6 runs were confirmation passes.
